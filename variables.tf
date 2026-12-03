@@ -18,6 +18,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.spring_cloud_custom_domains : (
+        can(regex("^([a-z0-9]+(-[a-z0-9]+)*\\.)+[a-z]{2,}$", v.name))
+      )
+    ])
+    error_message = "should be a valid domain name"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.spring_cloud_custom_domains : (
         v.certificate_name == null || (length(v.certificate_name) > 0)
       )
     ])
@@ -31,6 +39,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
