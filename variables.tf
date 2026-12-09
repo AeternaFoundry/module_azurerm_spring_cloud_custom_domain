@@ -7,6 +7,11 @@ Required:
 Optional:
     - certificate_name
     - thumbprint
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +19,12 @@ EOT
     spring_cloud_app_id = string
     certificate_name    = optional(string)
     thumbprint          = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
